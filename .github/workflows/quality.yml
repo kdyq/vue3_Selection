@@ -1,0 +1,48 @@
+name: quality
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  full-quality-gate:
+    runs-on: [self-hosted, Windows, X64, vue-selection-mysql]
+    env:
+      MYSQL_HOST: ${{ secrets.MYSQL_HOST }}
+      MYSQL_PORT: ${{ secrets.MYSQL_PORT }}
+      MYSQL_USER: ${{ secrets.MYSQL_USER }}
+      MYSQL_PASSWORD: ${{ secrets.MYSQL_PASSWORD }}
+      MYSQL_DBNAME: ${{ secrets.MYSQL_DBNAME }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: frontend
+      - name: Check out pinned FastAPI backend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.BACKEND_REPOSITORY }}
+          ref: ${{ vars.BACKEND_REVISION }}
+          path: backend
+          token: ${{ secrets.BACKEND_REPOSITORY_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - name: Install backend dependencies and migrate isolated CI database
+        working-directory: backend
+        run: |
+          python -m pip install -r requirements.txt
+          python -m alembic upgrade head
+      - name: Run the same project quality gate used locally
+        shell: powershell
+        working-directory: frontend
+        run: >
+          .\scripts\quality_gate.ps1
+          -BackendDir (Resolve-Path '..\backend')
+          -PythonExe (Get-Command python).Source

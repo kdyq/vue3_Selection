@@ -1,0 +1,139 @@
+/* reset.scss */
+
+/* 1. 统一盒模型 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. html / body 基础设置 */
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+  font-family:
+    Inter,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: #333;
+  // background-color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. 标题、段落、列表清除默认间距 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* 4. 斜体标签恢复正常 */
+em,
+i {
+  font-style: normal;
+}
+
+/* 5. 链接 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 6. 媒体元素 */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-style: none;
+}
+
+/* 7. 表单元素：继承字体，但不乱改背景/边框 */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* 8. button 基础行为，保留组件库样式能力 */
+button {
+  cursor: pointer;
+}
+
+/* 9. textarea */
+textarea {
+  resize: vertical;
+}
+
+/* 10. table */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* 11. 常用块级语义标签 */
+article,
+aside,
+footer,
+header,
+nav,
+section,
+main {
+  display: block;
+}
+
+/* 12. focus 可按项目需要保留 */
+:focus-visible {
+  outline: 2px solid #409eff;
+  outline-offset: 2px;
+}
+
+/* 13. 去掉点击高亮 */
+a,
+button,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
